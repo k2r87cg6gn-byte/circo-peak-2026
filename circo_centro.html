@@ -103,6 +103,7 @@ h2{text-align:center;color:var(--azul);font-size:20px;margin-bottom:8px;text-tra
 </head>
 <body>
 <div class="wrap">
+  <div id="banner-prueba" style="display:none;position:sticky;top:0;z-index:50;background:#C8102E;color:#fff;text-align:center;font-weight:800;font-size:13px;padding:6px 10px;">&#128065; MODO PRUEBA &middot; no se guarda nada</div>
   <div class="carpa"></div>
   <div class="head">
     <div class="mini">L&amp;D &middot; BCN4 &middot; THE GRAND PEAK 2026</div>
@@ -119,15 +120,17 @@ h2{text-align:center;color:var(--azul);font-size:20px;margin-bottom:8px;text-tra
       <div class="card">
         <div class="lang-bar" style="margin-bottom:16px;">
           <button class="lang-btn act" id="login-btn-es" onclick="setLoginLang('es')">Español</button>
-          <button class="lang-btn" id="login-btn-en" onclick="setLoginLang('en')">English</button>
           <button class="lang-btn" id="login-btn-ar" onclick="setLoginLang('ar')">العربية</button>
+          <button class="lang-btn" id="login-btn-en" onclick="setLoginLang('en')">English</button>
+          <button class="lang-btn" id="login-btn-fr" onclick="setLoginLang('fr')">Fran&ccedil;ais</button>
         </div>
         <h2>&#128100; Introduce tu login</h2>
-        <p class="lead">Escribe tu <b>User ID</b> (login de Amazon) para participar</p>
+        <p class="lead">Escribe tu <b>login de Amazon</b> para participar</p>
         <div class="badge-input-wrap">
           <input class="badge-field" type="text" id="badge-input" placeholder="Ej: gontonic" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
           <div class="alert-box" id="badge-alert"></div>
           <button class="btn" id="badge-btn" onclick="verificarBadge()">Continuar</button>
+          <button class="btn" id="btn-prueba" onclick="entrarPrueba()" style="display:none;background:#888;box-shadow:0 5px 0 #555;margin-top:8px;">&#128065; Entrar (modo prueba, solo en este PC)</button>
         </div>
       </div>
     </div>
@@ -135,16 +138,16 @@ h2{text-align:center;color:var(--azul);font-size:20px;margin-bottom:8px;text-tra
     <!-- CATEGORIA -->
     <div class="screen" id="s-cat">
       <div class="card">
-        <h2>Elige categoria</h2>
-        <p class="lead">En que proceso quieres demostrar tu conocimiento?</p>
+        <h2>Elige categor&iacute;a</h2>
+        <p class="lead">&iquest;En qu&eacute; proceso quieres demostrar tu conocimiento?</p>
         <div class="cat-grid">
-          <button class="cat-btn cat-p2t" onclick="elegirCat('P2T')"><span class="ico">&#127914;</span>Pick to Tote</button>
-          <button class="cat-btn cat-p2r" onclick="elegirCat('P2R')"><span class="ico">&#128260;</span>Pick to Rebin</button>
-          <button class="cat-btn cat-pack" onclick="elegirCat('PACK')"><span class="ico">&#128230;</span>Packing</button>
-          <button class="cat-btn cat-stow" onclick="elegirCat('STOW')"><span class="ico">&#128202;</span>Stow</button>
-          <button class="cat-btn cat-safety" onclick="elegirCat('SAFETY')"><span class="ico">&#128293;</span>Safety</button>
-          <button class="cat-btn cat-calidad" onclick="elegirCat('CALIDAD')"><span class="ico">&#9989;</span>Calidad</button>
-          <button class="cat-btn cat-procesos" onclick="elegirCat('PROCESOS')"><span class="ico">&#9881;</span>Procesos</button>
+          <button class="cat-btn cat-p2t" onclick="elegirCat('P2T')"><span class="ico">&#128294;</span>Pick to Tote</button>
+          <button class="cat-btn cat-p2r" onclick="elegirCat('P2R')"><span class="ico">&#128294;&#128230;</span>Pick to Rebin</button>
+          <button class="cat-btn cat-pack" onclick="elegirCat('PACK')"><span class="ico">&#128230;</span>Pack</button>
+          <button class="cat-btn cat-stow" onclick="elegirCat('STOW')"><span class="ico">&#10145;&#65039;</span>Stow</button>
+          <button class="cat-btn cat-safety" onclick="elegirCat('SAFETY')"><span class="ico">&#129466;</span>Safety</button>
+          <button class="cat-btn cat-calidad" onclick="elegirCat('CALIDAD')"><span class="ico">&#128269;&#11088;</span>Calidad</button>
+          <button class="cat-btn cat-procesos" onclick="elegirCat('PROCESOS')"><span class="ico">&#128260;</span>Procesos</button>
         </div>
       </div>
     </div>
@@ -156,8 +159,9 @@ h2{text-align:center;color:var(--azul);font-size:20px;margin-bottom:8px;text-tra
         <div class="pts-tag" id="pts-tag-preg">Puntos si aciertas: <b>50</b></div>
         <div class="lang-bar">
           <button class="lang-btn act" id="btn-es" onclick="setLang('es')">ES</button>
-          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
           <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">AR</button>
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
         </div>
         <div class="preg" id="preg-txt"></div>
         <div class="ops" id="preg-ops"></div>
@@ -195,11 +199,11 @@ const PREG = {
     {
       es: "&#191;C&oacute;mo gestiono un cambio de tote?",
       en: "How do I manage a tote change?",
-      ar: "كيف أدير تغيير التوت؟",
+      ar: "كيف أدير تغيير Tote؟",
       op: {
         es: ["Escaneo el art&iacute;culo y confirmo en el RAC","Escaneo el art&iacute;culo, lo introduzco en el nuevo tote y confirmo en el RAC","Escaneo el art&iacute;culo, lo introduzco en el nuevo tote y cambio el tote lleno sin confirmar en el RAC","Aviso al Manager"],
         en: ["I scan the item and confirm on the RAC","I scan the item, put it in the new tote and confirm on the RAC","I scan the item, put it in the new tote and change the full tote without confirming on the RAC","I notify the Manager"],
-        ar: ["أمسح العنصر وأؤكد على RAC","أمسح العنصر وأضعه في التوت الجديد وأؤكد على RAC","أمسح العنصر وأضعه في التوت الجديد وأغير التوت الممتلئ دون تأكيد على RAC","أخطر المدير"]
+        ar: ["أمسح العنصر وأؤكد على RAC","أمسح العنصر وأضعه في Tote الجديد وأؤكد على RAC","أمسح العنصر وأضعه في Tote الجديد وأغير Tote الممتلئ دون تأكيد على RAC","أخطر المدير"]
       }, c: 2
     },
     {
@@ -209,7 +213,7 @@ const PREG = {
       op: {
         es: ["Escaneo el art&iacute;culo, en pantalla confirmo Damage, escaneo el tote rojo e introduzco el art&iacute;culo en el tote rojo","Escaneo el art&iacute;culo, en pantalla confirmo Damage, escaneo cualquier tote y lo mando a Problem Solve","Aviso al Manager","Creo un Andon"],
         en: ["I scan the item, confirm Damage on screen, scan the red tote and place the item in the red tote","I scan the item, confirm Damage on screen, scan any tote and send it to Problem Solve","I notify the Manager","I create an Andon"],
-        ar: ["أمسح العنصر وأؤكد التلف على الشاشة وأمسح التوت الأحمر وأضع العنصر فيه","أمسح العنصر وأؤكد التلف وأمسح أي توت وأرسله لحل المشكلات","أخطر المدير","أنشئ Andon"]
+        ar: ["أمسح العنصر وأؤكد التلف على الشاشة وأمسح Tote الأحمر وأضع العنصر فيه","أمسح العنصر وأؤكد التلف وأمسح أي Tote وأرسله لحل المشكلات","أخطر المدير","أنشئ Andon"]
       }, c: 0
     },
     {
@@ -219,7 +223,7 @@ const PREG = {
       op: {
         es: ["Coger varios art&iacute;culos a la vez para ir m&aacute;s r&aacute;pido","Escanear y colocar un art&iacute;culo cada vez en el tote antes de coger el siguiente","Llenar el tote antes de escanearlo","Un Manager en cada planta"],
         en: ["Pick multiple items at once to go faster","Scan and place one item at a time in the tote before picking the next","Fill the tote before scanning","A Manager on each floor"],
-        ar: ["أخذ عدة عناصر دفعة واحدة للعمل بسرعة أكبر","مسح وضع عنصر واحد في التوت قبل أخذ العنصر التالي","ملء التوت قبل المسح","مدير في كل طابق"]
+        ar: ["أخذ عدة عناصر دفعة واحدة للعمل بسرعة أكبر","مسح وضع عنصر واحد في Tote قبل أخذ العنصر التالي","ملء Tote قبل المسح","مدير في كل طابق"]
       }, c: 1
     },
     {
@@ -251,13 +255,13 @@ const PREG = {
       op: {
         es: ["Lo pongo en el tote Amarillo","Lo pongo en el tote Blanco","Lo pongo en el tote Rojo","Aviso al Manager"],
         en: ["I put it in the Yellow tote","I put it in the White tote","I put it in the Red tote","I notify the Manager"],
-        ar: ["أضعه في التوت الأصفر","أضعه في التوت الأبيض","أضعه في التوت الأحمر","أخطر المدير"]
+        ar: ["أضعه في Tote الأصفر","أضعه في Tote الأبيض","أضعه في Tote الأحمر","أخطر المدير"]
       }, c: 1
     },
     {
       es: "&#191;Qu&eacute; art&iacute;culos van en el tote Amarillo de P2R?",
       en: "Which items go in the Yellow tote in P2R?",
-      ar: "ما العناصر التي تذهب إلى التوت الأصفر في P2R؟",
+      ar: "ما العناصر التي تذهب إلى Tote الأصفر في P2R؟",
       op: {
         es: ["Todos los art&iacute;culos que se me caen o no s&eacute; donde van","Todos los Damages","No lo s&eacute;, aviso al Manager","Solo los art&iacute;culos que, despu&eacute;s de intentar escanear todos los c&oacute;digos de barras con los dos esc&aacute;neres, revisar que el c&oacute;digo de barras es el mismo que sale en pantalla o coinciden con la descripci&oacute;n"],
         en: ["All items that fall or I don't know where they go","All Damages","I don't know, I notify the Manager","Only items that, after trying to scan all barcodes with both scanners, checking that the barcode matches what's on screen or matches the description"],
@@ -333,7 +337,7 @@ const PREG = {
       op: {
         es: ["Lo empaquetas igual para no parar la l&iacute;nea","Lo devuelves al tote sin hacer nada","Lo procesas como Damage y lo diriges al tote rojo","Avisas al Manager y paras el trabajo"],
         en: ["You pack it anyway to not stop the line","You return it to the tote without doing anything","You process it as Damage and direct it to the red tote","You notify the Manager and stop working"],
-        ar: ["تعبئته على أي حال حتى لا تتوقف الخط","إعادته للتوت دون فعل أي شيء","معالجته كتلف وتوجيهه للتوت الأحمر","تخطر المدير وتتوقف عن العمل"]
+        ar: ["تعبئته على أي حال حتى لا تتوقف الخط","إعادته إلى Tote دون فعل أي شيء","معالجته كتلف وتوجيهه إلى Tote الأحمر","تخطر المدير وتتوقف عن العمل"]
       }, c: 2
     }
   ],
@@ -459,7 +463,7 @@ const PREG = {
       op: {
         es: ["Lo empaquetas igual para no parar la l&iacute;nea","Lo ignoras y sigues","Reviso que en la Chut no est&eacute;, reviso el tote azul, dejo el art&iacute;culo que no es en la Chut y en pantalla selecciono Problem y marco faltante","Busco al Manager y paro de trabajar"],
         en: ["Pack it anyway to not stop the line","Ignore it and continue","Check it's not in the Chut, check the blue tote, leave the wrong item in the Chut and on screen select Problem and mark as missing","Look for the Manager and stop working"],
-        ar: ["تعبئته على أي حال حتى لا تتوقف الخط","تتجاهله وتكمل","أتحقق من أنه ليس في الشوت وأتفقد التوت الأزرق وأترك العنصر غير الصحيح في الشوت وعلى الشاشة أختار Problem وأحدد المفقود","أبحث عن المدير وأتوقف عن العمل"]
+        ar: ["تعبئته على أي حال حتى لا تتوقف الخط","تتجاهله وتكمل","أتحقق من أنه ليس في الشوت وأتفقد Tote الأزرق وأترك العنصر غير الصحيح في الشوت وعلى الشاشة أختار Problem وأحدد المفقود","أبحث عن المدير وأتوقف عن العمل"]
       }, c: 2
     },
     {
@@ -477,9 +481,9 @@ const PREG = {
       en: "What does CPT mean?",
       ar: "ماذا يعني CPT؟",
       op: {
-        es: ["Un tipo de producto","Un c&oacute;digo de empleado","La hora l&iacute;mite para que los paquetes salgan del almac&eacute;n","No aviso al Manager y sigo trabajando"],
-        en: ["A type of product","An employee code","The deadline for packages to leave the warehouse","I don't notify the Manager and keep working"],
-        ar: ["نوع من المنتجات","رمز موظف","الموعد النهائي لخروج الطرود من المستودع","لا أخطر المدير وأكمل العمل"]
+        es: ["Un tipo de producto","Un c&oacute;digo de empleado","La hora l&iacute;mite para que los paquetes salgan del almac&eacute;n","Caf&eacute;, Pausa y Tranquilidad"],
+        en: ["A type of product","An employee code","The deadline for packages to leave the warehouse","Coffee, Pause and Tranquility"],
+        ar: ["نوع من المنتجات","رمز موظف","الموعد النهائي لخروج الطرود من المستودع","قهوة، استراحة وهدوء"]
       }, c: 2
     },
     {
@@ -489,7 +493,7 @@ const PREG = {
       op: {
         es: ["Un error del sistema que no podemos controlar","No sobrepasar el g&aacute;libo del tote, colocar art&iacute;culos peque&ntilde;os y poco pesados en los laterales o debajo de los pesados, hacer siempre One Piece Flow y gestionar bien el cambio de tote","Se cancela el pedido autom&aacute;ticamente","Un Manager ha cometido un error"],
         en: ["A system error we can't control","Don't exceed the tote gauge, place small and light items on the sides or under heavy ones, always do One Piece Flow and manage tote changes correctly","The order is automatically cancelled","A Manager made a mistake"],
-        ar: ["خطأ في النظام لا يمكننا التحكم فيه","لا تتجاوز مقياس التوت وضع العناصر الصغيرة والخفيفة على الجانبين أو تحت الثقيلة وافعل دائماً One Piece Flow وأدر تغييرات التوت بشكل صحيح","يتم إلغاء الطلب تلقائياً","ارتكب مدير خطأً"]
+        ar: ["خطأ في النظام لا يمكننا التحكم فيه","لا تتجاوز مقياس Tote وضع العناصر الصغيرة والخفيفة على الجانبين أو تحت الثقيلة وافعل دائماً One Piece Flow وأدر تغييرات Tote بشكل صحيح","يتم إلغاء الطلب تلقائياً","ارتكب مدير خطأً"]
       }, c: 1
     }
   ],
@@ -547,7 +551,9 @@ const PREG = {
   ]
 };
 
-const CAT_NAMES={P2T:"Pick to Tote",P2R:"Pick to Rebin",PACK:"Packing",STOW:"Stow",SAFETY:"Safety",CALIDAD:"Calidad",PROCESOS:"Procesos"};
+const PREG_FR = {"P2T":[{"q":"Que devez-vous faire lorsque vous ne trouvez pas un article dans la Bin ?","op":["Le prendre dans une autre Bin s\u0027il s\u0027y trouve","Le signaler comme manquant à l\u0027écran","Prévenir le Manager","Vérifier que je suis dans la bonne Bin et scanner un par un tous les articles"]},{"q":"Comment gérer un changement de Tote ?","op":["Je scanne l\u0027article et je confirme dans le RAC","Je scanne l\u0027article, je le place dans le nouveau Tote et je confirme dans le RAC","Je scanne l\u0027article, je le place dans le nouveau Tote et je change le Tote plein sans confirmer dans le RAC","Je préviens le Manager"]},{"q":"Comment gérer un Damage en Pick to Tote ?","op":["Je scanne l\u0027article, je confirme Damage à l\u0027écran, je scanne le Tote rouge et je place l\u0027article dans le Tote rouge","Je scanne l\u0027article, je confirme Damage à l\u0027écran, je scanne n\u0027importe quel Tote et je l\u0027envoie à Problem Solve","Je préviens le Manager","Je crée un Andon"]},{"q":"Qu\u0027est-ce que le One Piece Flow en Pick to Tote ?","op":["Prendre plusieurs articles à la fois pour aller plus vite","Scanner et placer un article à la fois dans le Tote avant de prendre le suivant","Remplir le Tote avant de le scanner","Un Manager à chaque étage"]},{"q":"Quelle est la différence entre un Andon de Sécurité et un Andon de Sécurité Immédiate ?","op":["Il n\u0027y a aucune différence, c\u0027est la même chose","L\u0027Andon de Sécurité concerne le produit ou l\u0027espace de travail ; celui de Sécurité Immédiate concerne les personnes et leur santé","L\u0027Andon de Sécurité Immédiate est réservé aux managers","Dans les deux cas, nous pouvons appeler le Manager"]}],"P2R":[{"q":"Que devez-vous faire lorsque vous ne trouvez pas un article dans la Bin ?","op":["Le prendre dans une autre Bin s\u0027il s\u0027y trouve","Le signaler comme manquant à l\u0027écran","Prévenir le Manager","Vérifier que je suis dans la bonne Bin et scanner un par un tous les articles"]},{"q":"Comment gérer un article resté dans ma main ou tombé du POD ?","op":["Je le mets dans le Tote jaune","Je le mets dans le Tote blanc","Je le mets dans le Tote rouge","Je préviens le Manager"]},{"q":"Quels articles vont dans le Tote jaune en P2R ?","op":["Tous les articles qui tombent ou dont je ne sais pas où ils vont","Tous les Damages","Je ne sais pas, je préviens le Manager","Uniquement les articles pour lesquels, après avoir essayé de scanner tous les codes-barres avec les deux scanners, j\u0027ai vérifié que le code-barres correspond à celui affiché à l\u0027écran ou à la description"]},{"q":"Qu\u0027est-ce que le processus Pick to Rebin ?","op":["Prélever des articles et les placer directement dans des cartons d\u0027expédition","Prélever des articles du stock et les placer dans les chutes selon la commande pour les packers","Prélever des articles et les emmener à Problem Solve","Parler au Manager dans la zone de Pick"]},{"q":"Que devez-vous vérifier avant de placer un article dans la chute ?","op":["Les unités demandées par l\u0027écran","Que la chute soit de la couleur avec laquelle je travaille, ou bicolore, pour ranger et pousser en même temps","Que l\u0027article ait été correctement scanné","Toutes les réponses ci-dessus"]}],"PACK":[{"q":"Que devez-vous vérifier avant de fermer un carton ?","op":["Que le carton soit de la bonne couleur","Que l\u0027article, la quantité et l\u0027étiquette correspondent à la commande","Le poids du carton","Vous prévenez le Manager et vous arrêtez le travail"]},{"q":"Où place-t-on l\u0027étiquette d\u0027expédition sur le carton ?","op":["Sur le côté","À l\u0027intérieur du carton","Sur le dessus, à plat et visible, sans plis","Vous prévenez le Manager et vous arrêtez le travail"]},{"q":"Que faites-vous si l\u0027article ne rentre pas bien dans le carton attribué ?","op":["Vous le pliez ou le comprimez pour qu\u0027il rentre","Vous le laissez sans emballage","Vous utilisez le plus grand carton sans prévenir","Vous utilisez la bonne taille et, en cas de doute, vous faites remonter à Problem Solve"]},{"q":"Quand un carton est-il correctement fermé en Pack ?","op":["Quand l\u0027article ne bouge pas lorsqu\u0027on le secoue","Quand il contient suffisamment de dunnage, qu\u0027il est scellé avec du ruban water et que l\u0027étiquette est visible","Quand il pèse moins de 5 kg","Vous prévenez le Manager et vous arrêtez le travail"]},{"q":"Que faites-vous si vous détectez un article endommagé en Pack ?","op":["Vous l\u0027emballez quand même pour ne pas arrêter la ligne","Vous le remettez dans le Tote sans rien faire","Vous le traitez comme Damage et vous l\u0027envoyez dans le Tote rouge","Vous prévenez le Manager et vous arrêtez le travail"]}],"STOW":[{"q":"Qu\u0027est-ce que le Bin Etiquette en Stow ?","op":["Le code-barres de l\u0027emplacement","Ne pas empiler des articles différents ni sans base stable, ne pas cacher un article avec un autre, liquides avec le bouchon vers l\u0027intérieur et livres avec le dos et le titre vers l\u0027extérieur","L\u0027étiquette de l\u0027article","Vous prévenez le Manager et vous arrêtez le travail"]},{"q":"Que signifie le fait que le voyant d\u0027une Bin s\u0027allume en magenta ?","op":["Que la Bin est pleine","Que l\u0027article est fragile","Filter violation — vous ne pouvez pas ranger l\u0027article dans cette Bin","Vous prévenez le Manager et vous arrêtez le travail"]},{"q":"Qu\u0027est-ce qu\u0027un Multiple Event en Stow ?","op":["Quand vous rangez plusieurs articles à la fois","Quand l\u0027AA touche une Bin différente de celle où il a rangé l\u0027article et que le système perd l\u0027emplacement exact","Quand il y a deux articles identiques dans la même Bin","Vous prévenez le Manager et vous arrêtez le travail"]},{"q":"Que devez-vous faire pour éviter un Multiple Event ?","op":["Scanner vite sans regarder","Toucher uniquement la Bin où vous allez ranger l\u0027article, sans toucher les autres Bins","Ranger l\u0027article dans n\u0027importe quelle Bin libre","Vous prévenez le Manager et vous arrêtez le travail"]},{"q":"Selon le Bin Etiquette, comment faut-il placer les liquides dans la Bin ?","op":["Couchés pour gagner de la place","Empilés les uns sur les autres","Avec le bouchon vers l\u0027intérieur","Vous prévenez le Manager et vous arrêtez le travail"]}],"SAFETY":[{"q":"Que devez-vous faire si vous voyez un liquide renversé sur le sol ?","op":["Vous l\u0027ignorez et continuez à travailler","Vous le nettoyez seul sans prévenir","Vous le signalez avec des cônes et vous prévenez le Manager","Je ne préviens pas le Manager et je continue à travailler"]},{"q":"Comment devez-vous soulever correctement un carton lourd ?","op":["Le dos courbé et les bras tendus","En pliant les genoux, le dos droit et le carton contre le corps","Avec un seul bras pour aller plus vite","Je préviens le Manager pour qu\u0027il m\u0027aide"]},{"q":"Que signifient les lignes bleues au sol ?","op":["Une zone où je peux passer","Une zone où circulent les engins électriques","Une zone de passage des Managers","Une voie piétonne où les charges manuelles les plus lourdes sont prioritaires"]},{"q":"Que devez-vous faire si vous vous blessez au travail, même légèrement ?","op":["Vous attendez de voir si ça passe tout seul","Vous en parlez à la fin du poste","Vous le signalez immédiatement au Manager et vous remplissez le rapport","Je ne préviens pas le Manager et je continue à travailler"]},{"q":"Que faites-vous en cas d\u0027évacuation d\u0027urgence ?","op":["Vous prenez vos affaires puis vous sortez","Vous continuez à travailler si vous ne voyez pas de fumée","Vous vous arrêtez immédiatement, vous laissez tout et vous allez à votre point de rassemblement","Je ne préviens pas le Manager et je vais chercher mon ami pour nous cacher dans les toilettes"]}],"CALIDAD":[{"q":"Qu\u0027est-ce qu\u0027une Concession chez Amazon ?","op":["Un produit cassé","Tout problème que le client rencontre avec son colis par rapport à ce qu\u0027il avait commandé","Un nouvel employé","C\u0027est le titre d\u0027un livre : « Le Seigneur des Colis : Le retour du Manager »"]},{"q":"Que faites-vous si vous détectez un article qui ne correspond pas à la commande ?","op":["Vous l\u0027emballez quand même pour ne pas arrêter la ligne","Vous l\u0027ignorez et vous continuez","Je vérifie qu\u0027il n\u0027est pas dans la chute, je vérifie le Tote bleu, je laisse l\u0027article qui ne correspond pas dans la chute et, à l\u0027écran, je sélectionne Problem et je marque manquant","Je cherche le Manager et j\u0027arrête de travailler"]},{"q":"Qu\u0027est-ce qu\u0027un Ship Fail ?","op":["Un colis qui s\u0027est perdu dans l\u0027entrepôt","Un colis qui n\u0027a pas pu être expédié au client dans le délai établi","Un colis endommagé pendant le transport","Un Manager s\u0027est perdu et nous ne le trouvons pas"]},{"q":"Que signifie CPT ?","op":["Un type de produit","Un code d\u0027employé","L\u0027heure limite pour que les colis quittent l\u0027entrepôt","Café, Pause et Tranquillité"]},{"q":"Qu\u0027est-ce qu\u0027un PEI (Pick Error Indicator) et comment l\u0027éviter ?","op":["Une erreur du système que nous ne pouvons pas contrôler","Ne pas dépasser le gabarit du Tote, placer les articles petits et légers sur les côtés ou sous les articles lourds, toujours faire du One Piece Flow et bien gérer le changement de Tote","La commande est annulée automatiquement","Un Manager a fait une erreur"]}],"PROCESOS":[{"q":"Qu\u0027est-ce qu\u0027un Andon et à quoi sert-il ?","op":["Un type de carton d\u0027emballage","Un système d\u0027alerte qui permet d\u0027arrêter ou de demander de l\u0027aide en cas de problème dans le processus","Un scanner portable","Le nom du Manager de l\u0027équipe"]},{"q":"Que signifie CPT et pourquoi est-ce important ?","op":["Code de Processus de Travail — définit comment chaque tâche est réalisée","Cut-off Time — heure limite pour que les colis quittent l\u0027entrepôt et arrivent à temps chez le client","Central Processing Team — l\u0027équipe qui contrôle la production","Classification de Produit par Type"]},{"q":"Qu\u0027est-ce que Problem Solve et quand devez-vous l\u0027utiliser ?","op":["Une zone où l\u0027on gère les articles qui ne peuvent pas être traités normalement : sans code-barres, endommagés ou non reconnus par le système","La salle de pause","Le bureau du Manager","Une application mobile"]},{"q":"Qu\u0027est-ce qu\u0027une Concession et quel est son impact sur l\u0027opération ?","op":["Une récompense pour l\u0027employé du mois","Tout problème que le client rencontre avec son colis par rapport à ce qu\u0027il a commandé — cela affecte l\u0027expérience client et les indicateurs de l\u0027entrepôt","Une pause supplémentaire pendant le poste","Le nom d\u0027un produit spécial"]},{"q":"Que devez-vous faire si vous détectez un problème de qualité ou de sécurité que vous ne pouvez pas résoudre seul ?","op":["L\u0027ignorer et continuer à travailler pour ne pas baisser la productivité","Essayer de le réparer vous-même même si vous ne savez pas comment","Créer un Andon, le communiquer à votre Manager et ne pas continuer avant d\u0027avoir reçu des instructions","Attendre qu\u0027un autre collègue le détecte"]}]};
+Object.keys(PREG_FR).forEach(function(c){ PREG_FR[c].forEach(function(f,i){ if(PREG[c] && PREG[c][i]){ PREG[c][i].fr = f.q; PREG[c][i].op.fr = f.op; } }); });
+const CAT_NAMES={P2T:"Pick to Tote",P2R:"Pick to Rebin",PACK:"Pack",STOW:"Stow",SAFETY:"Safety",CALIDAD:"Calidad",PROCESOS:"Procesos"};
 const PTS_HUECO=50;
 let pregActual=null, catActual=null, langActual='es', opcionesOrden=[];
 let badgeActual = null;
@@ -559,26 +565,46 @@ function show(id){
 
 // ── IDIOMA EN LOGIN ─────────────────────────────────────────────
 const LOGIN_TEXTS = {
-  es: { h2: '&#128100; Introduce tu login', lead: 'Escribe tu <b>User ID</b> (login de Amazon) para participar', btn: 'Continuar', placeholder: 'Ej: gontonic' },
-  en: { h2: '&#128100; Enter your login',   lead: 'Type your <b>User ID</b> (Amazon login) to participate',    btn: 'Continue',  placeholder: 'e.g. gontonic' },
-  ar: { h2: '&#128100; أدخل تسجيل دخولك',  lead: 'اكتب <b>معرف المستخدم</b> (تسجيل دخول أمازون) للمشاركة',  btn: 'متابعة',    placeholder: 'مثال: gontonic' }
+  fr: { h2: '&#128100; Entrez votre login', lead: 'Saisissez votre <b>login Amazon</b> pour participer', btn: 'Continuer', placeholder: 'ex. gontonic' },
+  es: { h2: '&#128100; Introduce tu login', lead: 'Escribe tu <b>login de Amazon</b> para participar', btn: 'Continuar', placeholder: 'Ej: gontonic' },
+  en: { h2: '&#128100; Enter your login',   lead: 'Type your <b>Amazon login</b> to participate',    btn: 'Continue',  placeholder: 'e.g. gontonic' },
+  ar: { h2: '&#128100; أدخل تسجيل دخولك',  lead: 'اكتب <b>تسجيل دخول أمازون</b> للمشاركة',  btn: 'متابعة',    placeholder: 'مثال: gontonic' }
 };
 
 const CAT_TEXTS = {
-  es: { h2: 'Elige categoria', lead: 'En que proceso quieres demostrar tu conocimiento?' },
+  fr: { h2: 'Choisissez une cat&eacute;gorie', lead: 'Dans quel processus voulez-vous montrer vos connaissances&nbsp;?' },
+  es: { h2: 'Elige categor&iacute;a', lead: '&iquest;En qu&eacute; proceso quieres demostrar tu conocimiento?' },
   en: { h2: 'Choose a category', lead: 'Which process do you want to show your knowledge in?' },
   ar: { h2: 'اختر فئة', lead: 'في أي عملية تريد إظهار معرفتك؟' }
 };
 
 const GLOBAL_TEXTS = {
+  fr: { pts_hero: 'POINTS POUR UNE BONNE R\u00c9PONSE', pts_tag: 'Points si vous r&eacute;pondez juste&nbsp;: <b>50</b>', btn_sig: 'Participant suivant', zona: '\u00c9L\u00c9PHANT' },
   es: { pts_hero: 'PUNTOS POR ACERTAR', pts_tag: 'Puntos si aciertas: <b>50</b>', btn_sig: 'Siguiente participante', zona: 'ELEFANTE' },
   en: { pts_hero: 'POINTS FOR CORRECT ANSWER', pts_tag: 'Points if correct: <b>50</b>', btn_sig: 'Next participant', zona: 'ELEPHANT' },
   ar: { pts_hero: 'نقاط عند الإجابة الصحيحة', pts_tag: 'النقاط عند الإجابة الصحيحة: <b>50</b>', btn_sig: 'المشارك التالي', zona: 'الفيل' }
 };
 
+var _ultimoGuardado=null, _resGuardado=null, _tipoRes=null, _enError=false;
+function _g(id){ return document.getElementById(id); }
+CAT_TEXTS.es.calidad='Calidad'; CAT_TEXTS.es.procesos='Procesos'; CAT_TEXTS.en.calidad='Quality'; CAT_TEXTS.en.procesos='Processes'; CAT_TEXTS.fr.calidad='Qualit\u00e9'; CAT_TEXTS.fr.procesos='Processus'; CAT_TEXTS.ar.calidad='\u0627\u0644\u062c\u0648\u062f\u0629'; CAT_TEXTS.ar.procesos='\u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a';
+function _nombreCat(c,l){ if(c==='CALIDAD'||c==='PROCESOS'){ return (CAT_TEXTS[l]||CAT_TEXTS.es)[c.toLowerCase()]; } return CAT_NAMES[c]; }
+function _pintaNombresCat(l){ var ct=CAT_TEXTS[l]||CAT_TEXTS.es, a=document.querySelector('.cat-calidad'), b=document.querySelector('.cat-procesos'); if(a&&a.lastChild) a.lastChild.textContent=ct.calidad; if(b&&b.lastChild) b.lastChild.textContent=ct.procesos; }
+var ERR_GUARDAR={ fr:{t:'Votre participation n\u2019a pas pu \u00eatre enregistr\u00e9e',m:'Pr\u00e9venez un manager pour qu\u2019il v\u00e9rifie. Ne fermez pas cet \u00e9cran.',b:'R\u00e9essayer'}, es:{t:'No se ha podido guardar tu participaci\u00f3n',m:'Avisa a un manager para que lo revise. No cierres esta pantalla.',b:'Reintentar'}, en:{t:'Your participation could not be saved',m:'Please tell a manager so they can check it. Do not close this screen.',b:'Try again'}, ar:{t:'\u062a\u0639\u0630\u0631 \u062d\u0641\u0638 \u0645\u0634\u0627\u0631\u0643\u062a\u0643',m:'\u064a\u0631\u062c\u0649 \u0625\u0628\u0644\u0627\u063a \u0623\u062d\u062f \u0627\u0644\u0645\u0634\u0631\u0641\u064a\u0646 \u0644\u0644\u0645\u0631\u0627\u062c\u0639\u0629. \u0644\u0627 \u062a\u063a\u0644\u0642 \u0647\u0630\u0647 \u0627\u0644\u0634\u0627\u0634\u0629.',b:'\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629'} };
+function _guardarJugada(d){ _ultimoGuardado=d; return window._fbUpdateParticipante(badgeActual, d); }
+function _mostrarTrasGuardar(prom, tipo){
+  _tipoRes=tipo;
+  if(!_enError){ _resGuardado={ico:_g('res-ico').innerHTML,cls:_g('res-tit').className,tit:_g('res-tit').textContent,msg:_g('res-msg').innerHTML,pr:_g('res-premio').innerHTML,dir:_g('s-res').style.direction}; }
+  if(!prom||typeof prom.then!=='function'){ _errorGuardado(); return; }
+  var hecho=false, t=setTimeout(function(){ if(!hecho){ hecho=true; _errorGuardado(); } },7000);
+  prom.then(function(){ if(!hecho){ hecho=true; clearTimeout(t); _okGuardado(); } }, function(){ if(!hecho){ hecho=true; clearTimeout(t); _errorGuardado(); } });
+}
+function _okGuardado(){ _enError=false; var r=_resGuardado; if(r){ _g('res-ico').innerHTML=r.ico; _g('res-tit').className=r.cls; _g('res-tit').textContent=r.tit; _g('res-msg').innerHTML=r.msg; _g('res-premio').innerHTML=r.pr; _g('s-res').style.direction=r.dir; } show('s-res'); if(_tipoRes==='win') confeti(); }
+function _errorGuardado(){ _enError=true; var l=ERR_GUARDAR[langActual]||ERR_GUARDAR.es; _g('res-ico').innerHTML='&#9888;&#65039;'; _g('res-tit').className='restit snack'; _g('res-tit').textContent=l.t; _g('res-msg').textContent=l.m; _g('res-premio').innerHTML='<button class="btn" onclick="_reintentarGuardado()">'+l.b+'</button>'; _g('s-res').style.direction=(langActual==='ar')?'rtl':'ltr'; show('s-res'); }
+function _reintentarGuardado(){ if(!_ultimoGuardado||!window._fbUpdateParticipante) return; var b=_g('res-premio').querySelector('button'); if(b) b.disabled=true; _mostrarTrasGuardar(window._fbUpdateParticipante(badgeActual,_ultimoGuardado),_tipoRes); }
 function setLoginLang(lang){
   langActual = lang;
-  ['es','en','ar'].forEach(l=>{
+  ['es','ar','en','fr'].forEach(l=>{
     document.getElementById('login-btn-'+l).classList.toggle('act', l===lang);
   });
   const t = LOGIN_TEXTS[lang];
@@ -592,6 +618,7 @@ function setLoginLang(lang){
   document.querySelector('#s-cat h2').innerHTML = ct.h2;
   document.querySelector('#s-cat .lead').innerHTML = ct.lead;
   document.getElementById('s-cat').style.direction = lang==='ar' ? 'rtl' : 'ltr';
+  _pintaNombresCat(lang);
   // Textos globales
   const g = GLOBAL_TEXTS[lang];
   document.getElementById('pts-hero-lab').textContent = g.pts_hero;
@@ -601,12 +628,38 @@ function setLoginLang(lang){
 }
 
 // ── LOGIN VERIFICATION ──────────────────────────────────────────
+// ---- MODO PRUEBA: solo al abrir el archivo desde el PC (file://). En GitHub no aparece y no hace nada ----
+const LOGIN_ERR = {
+  es: { corto: '&#9888; Introduce tu login de Amazon.', raro: '&#9888; Escribe solo tu login de Amazon, sin @ ni puntos.' },
+  ar: { corto: '&#9888; أدخل تسجيل دخول أمازون الخاص بك.', raro: '&#9888; اكتب تسجيل دخول أمازون فقط، بدون @ أو نقاط.' },
+  en: { corto: '&#9888; Enter your Amazon login.', raro: '&#9888; Type only your Amazon login, without @ or dots.' },
+  fr: { corto: '&#9888; Saisissez votre login Amazon.', raro: '&#9888; Saisissez uniquement votre login Amazon, sans @ ni points.' }
+};
+var _modoPrueba=false, _origUpd=null, _origPush=null;
+function _esLocal(){ return location.protocol==='file:'; }
+function _initPrueba(){ var b=document.getElementById('btn-prueba'); if(b) b.style.display=_esLocal()?'block':'none'; }
+function entrarPrueba(){
+  if(!_esLocal()) return;
+  _modoPrueba=true; _origUpd=window._fbUpdateParticipante; _origPush=window._fbPush;
+  window._fbUpdateParticipante=function(){ return Promise.resolve(); }; window._fbPush=function(){ return Promise.resolve(); };
+  badgeActual='PRUEBA'; var bn=document.getElementById('banner-prueba'); if(bn) bn.style.display='block';
+  show('s-cat');
+}
+function _salirPrueba(){
+  if(!_modoPrueba) return; _modoPrueba=false;
+  window._fbUpdateParticipante=_origUpd; window._fbPush=_origPush;
+  var bn=document.getElementById('banner-prueba'); if(bn) bn.style.display='none';
+}
+_initPrueba();
+
 function verificarBadge(){
+  _salirPrueba();
   const input = document.getElementById('badge-input');
   const login = input.value.trim().toLowerCase().replace(/\s/g,'');
   const alerta = document.getElementById('badge-alert');
   const btn = document.getElementById('badge-btn');
 
+  if(!/^[a-z0-9_-]{2,30}$/.test(login)){ var _le = LOGIN_ERR[langActual] || LOGIN_ERR.es; mostrarAlerta(alerta, 'error', (login.length < 2) ? _le.corto : _le.raro); return; }
   if(!login || login.length < 2){
     mostrarAlerta(alerta, 'error', '&#9888; Introduce tu login de Amazon.');
     return;
@@ -617,6 +670,13 @@ function verificarBadge(){
   alerta.style.display = 'none';
 
   const ALERT_TEXTS = {
+    fr: {
+      no_reg:   '&#10060; Login non enregistr&eacute;. Demandez &agrave; un manager de scanner d&#39;abord votre badge.',
+      no_activ: '&#9888; Votre badge n&#39;a pas encore &eacute;t&eacute; activ&eacute;. Demandez &agrave; un manager de scanner votre badge.',
+      ya_jug:   '&#9203; Vous avez d&eacute;j&agrave; particip&eacute;. Bonne chance pour le tirage final&nbsp;!',
+      ok:       '&#10003; Bienvenue <b>' + login + '</b>&nbsp;! Choisissez votre cat&eacute;gorie.',
+      wifi:     '&#9888; Erreur de connexion. V&eacute;rifiez le Wi-Fi et r&eacute;essayez.'
+    },
     es: {
       no_reg:   '&#10060; Login no registrado. Pide al manager que escanee tu badge primero.',
       no_activ: '&#9888; Tu badge no ha sido activado todav&iacute;a. Pide al manager que escanee tu badge.',
@@ -690,7 +750,7 @@ function elegirCat(cat){
   const pool = PREG[cat];
   pregActual = pool[Math.floor(Math.random() * pool.length)];
   opcionesOrden = [];
-  document.getElementById('preg-badge').textContent = CAT_NAMES[cat];
+  document.getElementById('preg-badge').textContent = _nombreCat(cat, langActual);
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('act'));
   document.getElementById('btn-' + langActual).classList.add('act');
   setLang(langActual);
@@ -709,7 +769,8 @@ function setLang(lang){
   document.getElementById('btn-siguiente').textContent = g.btn_sig;
   document.getElementById('titulo-zona').textContent = g.zona;
   if(!pregActual) return;
-  document.getElementById('preg-txt').innerHTML = pregActual[lang];
+  document.getElementById('preg-badge').textContent = _nombreCat(catActual, lang);
+  document.getElementById('preg-txt').innerHTML = pregActual[lang] || pregActual.en;
   const cont = document.getElementById('preg-ops');
   if(opcionesOrden.length === 0){
     opcionesOrden = pregActual.op.es.map((_,i)=>i);
@@ -730,7 +791,7 @@ function setLang(lang){
   opcionesOrden.forEach((oi, idx)=>{
     const b = document.createElement('button');
     b.className = 'op';
-    b.innerHTML = pregActual.op[lang][oi];
+    b.innerHTML = (pregActual.op[lang] || pregActual.op.en)[oi];
     if(yaRespondido && prevStates[idx]){
       if(prevStates[idx].ok) b.classList.add('ok');
       if(prevStates[idx].no) b.classList.add('no');
@@ -775,8 +836,9 @@ function resultado(tipo){
   if(window._fbPush) window._fbPush(entrada);
 
   // 2. Actualizar participante — marcar como jugado
+  var _pGuardar = null;
   if(window._fbUpdateParticipante && badgeActual){
-    window._fbUpdateParticipante(badgeActual, {
+    _pGuardar = _guardarJugada({
       participoEnPregunta: true,
       acerto: tipo==='win',
       totalPts: totalPts,
@@ -795,21 +857,29 @@ function resultado(tipo){
   tit.className = 'restit ' + (tipo==='win' ? 'win' : 'snack');
 
   const RES_TEXTS = {
+    fr: {
+      win_tit: 'Au tirage final\u00a0!',
+      win_msg: 'Pr&eacute;cision et connaissances&nbsp;! Vous avez gagn&eacute; <b>' + totalPts + ' points</b>.',
+      win_pr:  '&#127903; VOUS ENTREZ AU TIRAGE FINAL',
+      fail_tit: 'Merci d\u2019avoir particip\u00e9\u00a0!',
+      fail_msg: 'Nous esp&eacute;rons que notre petit cadeau vous plaira.',
+      fail_pr:  '&#127873; CADEAU POUR VOTRE PARTICIPATION'
+    },
     es: {
       win_tit: '¡Al sorteo final!',
       win_msg: '¡Puntería y conocimiento! Sumaste <b>' + totalPts + ' puntos</b>.',
       win_pr:  '&#127903; ENTRAS EN EL SORTEO FINAL',
-      fail_tit: '¡Gracias por jugar!',
+      fail_tit: '¡Gracias por participar!',
       fail_msg: 'Esperamos que te guste nuestro detalle.',
-      fail_pr:  '&#127873; SNACK / DETALLE POR PARTICIPAR'
+      fail_pr:  '&#127873; DETALLE POR PARTICIPAR'
     },
     en: {
       win_tit: 'Into the final draw!',
       win_msg: 'Great aim and knowledge! You earned <b>' + totalPts + ' points</b>.',
       win_pr:  '&#127903; YOU ENTER THE FINAL DRAW',
-      fail_tit: 'Thanks for playing!',
+      fail_tit: 'Thanks for participating!',
       fail_msg: 'We hope you enjoy our little gift.',
-      fail_pr:  '&#127873; SNACK / GIFT FOR PARTICIPATING'
+      fail_pr:  '&#127873; GIFT FOR PARTICIPATING'
     },
     ar: {
       win_tit: 'إلى السحب النهائي!',
@@ -817,7 +887,7 @@ function resultado(tipo){
       win_pr:  '&#127903; تدخل السحب النهائي',
       fail_tit: 'شكراً على المشاركة!',
       fail_msg: 'نأمل أن يعجبك هديتنا الصغيرة.',
-      fail_pr:  '&#127873; وجبة خفيفة / هدية للمشاركة'
+      fail_pr:  '&#127873; هدية للمشاركة'
     }
   };
 
@@ -825,7 +895,7 @@ function resultado(tipo){
   document.getElementById('s-res').style.direction = langActual === 'ar' ? 'rtl' : 'ltr';
 
   if(tipo==='win'){
-    confeti();
+    /* confeti: se lanza tras confirmar el guardado */
     ico.innerHTML = '&#127881;';
     tit.textContent = rt.win_tit;
     msg.innerHTML = rt.win_msg;
@@ -836,11 +906,12 @@ function resultado(tipo){
     msg.innerHTML = rt.fail_msg;
     pr.innerHTML = rt.fail_pr;
   }
-  show('s-res');
+  _mostrarTrasGuardar(_pGuardar, tipo);
 }
 
 // ── REINICIAR ────────────────────────────────────────────────────
 function reiniciar(){
+  _salirPrueba();
   pregActual = null;
   catActual = null;
   opcionesOrden = [];
@@ -854,6 +925,7 @@ function reiniciar(){
   // Limpiar botones de pregunta del participante anterior
   document.getElementById('preg-ops').innerHTML = '';
   document.getElementById('preg-txt').innerHTML = '';
+  setLoginLang('es'); _enError = false;
   show('s-badge');
 }
 
