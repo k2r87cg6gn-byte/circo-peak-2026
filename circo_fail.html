@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#B3121F">
 <title>Circo PEAK 2026 · BCN4</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:repeating-linear-gradient(90deg,#C8102E 0 40px,#FFF8EC 40px 80px);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.wrap{max-width:520px;width:100%;margin:0 auto;background:#FFF8EC;min-height:100vh;box-shadow:0 0 60px rgba(0,0,0,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;position:relative;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:repeating-linear-gradient(90deg,#B3121F 0 40px,#FFFBF3 40px 80px);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.wrap{max-width:520px;width:100%;margin:0 auto;background:#FFFBF3;min-height:100vh;box-shadow:0 0 60px rgba(0,0,0,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;position:relative;}
 
-.carpa{width:100%;height:46px;background:repeating-linear-gradient(90deg,#C8102E 0 36px,#FFF8EC 36px 72px);position:absolute;top:0;left:0;}
-.carpa::after{content:"";position:absolute;bottom:-22px;left:0;right:0;height:24px;clip-path:polygon(0 0,5% 100%,10% 0,15% 100%,20% 0,25% 100%,30% 0,35% 100%,40% 0,45% 100%,50% 0,55% 100%,60% 0,65% 100%,70% 0,75% 100%,80% 0,85% 100%,90% 0,95% 100%,100% 0);background:repeating-linear-gradient(90deg,#C8102E 0 36px,transparent 36px 72px);}
+.carpa{width:100%;height:46px;background:repeating-linear-gradient(90deg,#B3121F 0 36px,#FFFBF3 36px 72px);position:absolute;top:0;left:0;}
+.carpa::after{content:"";position:absolute;bottom:-22px;left:0;right:0;height:24px;clip-path:polygon(0 0,5% 100%,10% 0,15% 100%,20% 0,25% 100%,30% 0,35% 100%,40% 0,45% 100%,50% 0,55% 100%,60% 0,65% 100%,70% 0,75% 100%,80% 0,85% 100%,90% 0,95% 100%,100% 0);background:repeating-linear-gradient(90deg,#B3121F 0 36px,transparent 36px 72px);}
 
 .content{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;}
 
@@ -18,19 +19,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 @keyframes bounce{from{transform:translateY(0);}to{transform:translateY(-18px);}}
 
 .lang-bar{display:flex;gap:10px;justify-content:center;}
-.lang-btn{border:2px solid #F2C14E;background:#FFF8EC;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;}
-.lang-btn.act{background:#1B3A6B;color:#fff;border-color:#1B3A6B;}
+.lang-btn{border:2px solid #F2C14E;background:#FFFBF3;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;}
+.lang-btn.act{background:#0F4C3A;color:#fff;border-color:#0F4C3A;}
 
 .card{background:#fff;border:3px solid #F2C14E;border-radius:18px;padding:28px 24px;box-shadow:0 6px 0 #D9A520;width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;}
 
-.titulo{font-size:30px;font-weight:900;color:#C8102E;text-transform:uppercase;letter-spacing:1px;text-shadow:3px 3px 0 #F2C14E;line-height:1.1;}
-.subtitulo{font-size:16px;color:#1B3A6B;font-weight:700;line-height:1.4;}
+.titulo{font-size:30px;font-weight:900;color:#B3121F;text-transform:uppercase;letter-spacing:1px;text-shadow:3px 3px 0 #F2C14E;line-height:1.1;}
+.subtitulo{font-size:16px;color:#0F4C3A;font-weight:700;line-height:1.4;}
 .mensaje{font-size:14px;color:#6a584c;line-height:1.5;}
-.animals-bar{font-size:38px;display:flex;gap:16px;justify-content:center;margin-top:4px;}
+.animals-bar{font-size:26px;display:flex;gap:8px;flex-wrap:nowrap;white-space:nowrap;justify-content:center;margin-top:4px;}
 .foot{font-size:11px;color:#b0a090;letter-spacing:1px;}
 
 .rain-animal{position:fixed;top:-80px;animation:caer linear forwards;pointer-events:none;z-index:99;}
 @keyframes caer{to{transform:translateY(110vh) rotate(360deg);opacity:0;}}
+/* ===== TEMA CIRCO NAVIDENO ICQA ===== */
+body::before,body::after{content:"";position:fixed;left:0;right:0;top:-260px;height:calc(100vh + 260px);pointer-events:none;z-index:60;will-change:transform;}
+body::before{background-image:radial-gradient(3px 3px at 20px 30px,#9fcdea 98%,transparent),radial-gradient(2px 2px at 90px 120px,#9fcdea 98%,transparent),radial-gradient(4px 4px at 160px 60px,#b9dcf2 98%,transparent),radial-gradient(2px 2px at 60px 180px,#9fcdea 98%,transparent),radial-gradient(3px 3px at 130px 230px,#b9dcf2 98%,transparent);background-size:200px 260px;animation:nieve1 12s linear infinite;}
+body::after{background-image:radial-gradient(2px 2px at 40px 70px,#b9dcf2 98%,transparent),radial-gradient(3px 3px at 150px 20px,#9fcdea 98%,transparent),radial-gradient(2px 2px at 220px 150px,#b9dcf2 98%,transparent),radial-gradient(3px 3px at 100px 200px,#9fcdea 98%,transparent);background-size:260px 260px;animation:nieve2 19s linear infinite;}
+@keyframes nieve1{from{transform:translateY(0);}to{transform:translateY(260px);}}
+@keyframes nieve2{from{transform:translateY(0);}to{transform:translateY(260px);}}
+.foot::before{content:"\1F384  \2744\FE0F  \1F381  \2744\FE0F  \1F384";display:block;font-size:20px;letter-spacing:4px;margin-bottom:6px;}
+@keyframes luces{from{opacity:.6;filter:brightness(.9);}to{opacity:1;filter:brightness(1.25) drop-shadow(0 0 3px rgba(255,255,255,.7));}}
+@media (prefers-reduced-motion:reduce){body::before,body::after,.head::before,.wrap::before{animation:none !important;}}.wrap::before{content:"";position:absolute;left:0;right:0;top:50px;height:22px;pointer-events:none;background:radial-gradient(circle at 10px 12px,#ff4d5a 0 5px,rgba(255,77,90,0) 7px) 0 0/64px 22px repeat-x,radial-gradient(circle at 26px 12px,#ffd166 0 5px,rgba(255,209,102,0) 7px) 0 0/64px 22px repeat-x,radial-gradient(circle at 42px 12px,#3ddc97 0 5px,rgba(61,220,151,0) 7px) 0 0/64px 22px repeat-x,radial-gradient(circle at 58px 12px,#5bc0ff 0 5px,rgba(91,192,255,0) 7px) 0 0/64px 22px repeat-x,linear-gradient(#1f3d2f,#1f3d2f) 0 5px/100% 2px no-repeat;animation:luces 1.4s ease-in-out infinite alternate;}
+.content{margin-top:84px !important;}
 </style>
 </head>
 <body>
@@ -51,10 +62,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <div class="titulo" id="txt-titulo">¡Primero, pasa por la mesa!</div>
       <div class="subtitulo" id="txt-sub">Lanza tu pelota en tu personaje favorito</div>
       <div class="mensaje" id="txt-msg">Acude a las mesas, lanza tu pelota, ¡acierta y entonces escanea el QR!<br>Si ya has participado, ¡gracias! Todos se llevan un detalle.</div>
-      <div class="animals-bar">&#128024; &#129313; &#129409;</div>
+      <div class="animals-bar">&#11088;&#11088;&#11088; &middot; &#11088;&#11088; &middot; &#11088;</div>
     </div>
 
-    <div class="foot">L&amp;D &middot; BCN4 &middot; THE GRAND PEAK 2026</div>
+    <div class="foot">ICQA &middot; BCN4 &middot; THE GRAND PEAK 2026</div>
   </div>
 </div>
 
@@ -98,7 +109,7 @@ function setLang(lang, btn) {
 }
 
 // Lluvia de animales
-const ANIMALES = ['\uD83D\uDC18','\uD83E\uDD21','\uD83E\uDD81','\uD83C\uDFAA','\u2B50'];
+const ANIMALES = ['\uD83C\uDF84','\u2744\uFE0F','\uD83C\uDF81','\uD83C\uDFAA','\u2B50','\uD83D\uDD14'];
 function lanzarAnimal() {
   const el = document.createElement('div');
   el.className = 'rain-animal';
